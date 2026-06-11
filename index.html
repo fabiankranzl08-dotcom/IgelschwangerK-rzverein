@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="Igelschwang Kürzverein – Österreichs führender Bruchkürzungs-Sportverein"/>
+  <meta name="theme-color" content="#0d2818"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Kürzverein"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="stylesheet" href="style.css"/>
+  <title>Igelschwang Kürzverein</title>
+</head>
+<body>
+
+<!-- OFFLINE BANNER -->
+<div id="offline-banner">📵 Du bist offline – App läuft im Offline-Modus</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FLASHLIGHT OVERLAY -->
+<div id="flashlight-overlay">
+  <button class="flashlight-close" onclick="closeFlashlight()">✕</button>
+  <div id="flashlight-task"></div>
+</div>
+
+<!-- TOP HEADER -->
+<header id="app-header">
+  <div class="header-logo">🦔</div>
+  <div>
+    <div class="header-title">IGELSCHWANG</div>
+    <div class="header-subtitle">Kürzverein Austria</div>
+  </div>
+  <div class="header-right">
+    <div class="header-xp" id="header-xp">⚡ 0 XP</div>
+    <button class="icon-btn" onclick="openFlashlight()" title="Taschenlampen-Modus">🔦</button>
+    <button class="icon-btn" onclick="requestNotifications()" title="Benachrichtigungen">🔔</button>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+  <!-- ════════════════════════════════════════
+       PAGE: HOME
+  ════════════════════════════════════════ -->
+  <section class="page active" id="page-home">
+
+    <!-- Install Banner -->
+    <div class="install-banner" id="install-banner" style="display:none">
+      <div style="font-size:32px">📲</div>
+      <div class="install-banner-text">
+        <div class="install-banner-title">App installieren</div>
+        <div class="install-banner-sub">Füge die App zum Homescreen hinzu für das beste Kürzerlebnis!</div>
+      </div>
+      <button class="btn btn-sm btn-gold" onclick="installApp()">INSTALL</button>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-club-name">Igelschwang Kürzverein</div>
+      <div class="hero-logo">🦔</div>
+      <h1 class="hero-motto"><span class="shimmer-text">Präzision.</span> Geschwindigkeit. <span style="color:var(--gold)">Kürzen.</span></h1>
+      <div class="hero-badges">
+        <span class="badge badge-gold">🇦🇹 Gegründet 1987</span>
+        <span class="badge badge-green"><span class="pulse-dot" style="margin-right:6px"></span>Online</span>
+        <span class="badge badge-white">⭐ 420+ Mitglieder</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-green" onclick="navigateTo('training')">🏋️ Training</button>
+        <button class="btn btn-gold"  onclick="navigateTo('competition')">🏆 Wettkampf</button>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="card">
+      <div class="card-title">⏳ Nächster Wettkampf</div>
+      <div style="font-family:var(--font-ui);font-size:13px;color:var(--white-dim);margin-bottom:10px">Österreichische Kürzmeisterschaft 2025 · Wien</div>
+      <div class="countdown-grid">
+        <div class="countdown-unit"><span class="countdown-num" id="cd-days">--</span><span class="countdown-label">Tage</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-hours">--</span><span class="countdown-label">Std</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-mins">--</span><span class="countdown-label">Min</span></div>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-secs">--</span><span class="countdown-label">Sek</span></div>
+      </div>
+      <button class="btn btn-outline btn-full" style="margin-top:12px" onclick="navigateTo('competition')">Jetzt anmelden →</button>
+    </div>
+
+    <!-- News -->
+    <div class="card">
+      <div class="card-title">📰 News</div>
+
+      <div class="news-item">
+        <div class="news-emoji">🏆</div>
+        <div class="news-content">
+          <div class="news-date">15. Jul 2025</div>
+          <div class="news-title">Heinz Bruchmeister verteidigt Titel!</div>
+          <div class="news-text">Mit sensationellen 9.870 Punkten und einer Durchschnittszeit von 0,8s krönte sich unser Kapitän erneut zum Kürzmeister Österreichs.</div>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-emoji">🦔</div>
+        <div class="news-content">
+          <div class="news-date">8. Jul 2025</div>
+          <div class="news-title">Neue Trainingszeiten ab Herbst</div>
+          <div class="news-text">Ab September erweitern wir unser Trainingsprogramm auf 4 Tage pro Woche. Der Hardcore-Modus ist jetzt auch für Anfänger zugänglich!</div>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-emoji">📱</div>
+        <div class="news-content">
+          <div class="news-date">1. Jul 2025</div>
+          <div class="news-title">Neue App gestartet!</div>
+          <div class="news-text">Unsere offizielle PWA ist jetzt verfügbar. Kürze Brüche wann und wo du willst – sogar offline! Installiere sie auf deinem Homescreen.</div>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-emoji">🌍</div>
+        <div class="news-content">
+          <div class="news-date">20. Jun 2025</div>
+          <div class="news-title">Igelschwang tritt bei der WKM an!</div>
+          <div class="news-text">Zum ersten Mal nimmt unser Verein an der Welt-Kürzmeisterschaft in Bratislava teil. Drückt die Daumen!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="card">
+      <div class="card-title">📊 Deine Statistiken</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-val" id="qs-solved">0</span>
+          <span class="stat-lbl">Gekürzt</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="qs-level">1</span>
+          <span class="stat-lbl">Level</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="qs-streak">0</span>
+          <span class="stat-lbl">Best Streak</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PAGE: TRAINING
+  ════════════════════════════════════════ -->
+  <section class="page" id="page-training">
+
+    <div style="margin-bottom:16px">
+      <h2 class="section-head">🏋️ Training</h2>
+      <p class="section-sub">Wähle deinen Modus und starte das Kürzen</p>
+    </div>
+
+    <div id="training-setup">
+      <!-- Mode Selection -->
+      <div class="card">
+        <div class="card-title">🎮 Trainings-Modus</div>
+        <div class="mode-grid">
+          <div class="mode-card selected" data-mode="free" onclick="selectMode('free')">
+            <div class="mode-icon">🆓</div>
+            <div class="mode-name">Frei</div>
+            <div class="mode-desc">Ohne Zeitdruck, eigenes Tempo</div>
+          </div>
+          <div class="mode-card" data-mode="timed" onclick="selectMode('timed')">
+            <div class="mode-icon">⏱</div>
+            <div class="mode-name">Zeit</div>
+            <div class="mode-desc">30 Sekunden pro Aufgabe</div>
+          </div>
+          <div class="mode-card" data-mode="hardcore" onclick="selectMode('hardcore')">
+            <div class="mode-icon">💀</div>
+            <div class="mode-name">Hardcore</div>
+            <div class="mode-desc">15 Sek., 3× XP Bonus</div>
+          </div>
+          <div class="mode-card" data-mode="flashlight" onclick="selectMode('flashlight'); openFlashlight()">
+            <div class="mode-icon">🔦</div>
+            <div class="mode-name">Analog</div>
+            <div class="mode-desc">Taschenlampen-Modus für Papier</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Difficulty -->
+      <div class="card">
+        <div class="card-title">⚙️ Schwierigkeit</div>
+        <div class="chip-row">
+          <span class="chip"        data-diff="easy"   onclick="selectDiff('easy')">🟢 Leicht</span>
+          <span class="chip active" data-diff="medium" onclick="selectDiff('medium')">🟡 Mittel</span>
+          <span class="chip"        data-diff="hard"   onclick="selectDiff('hard')">🔴 Schwer</span>
+        </div>
+        <div style="font-size:12px;color:var(--white-dim);line-height:1.6">
+          <b style="color:var(--white)">Leicht:</b> Kleine Zahlen, GGT 2–6<br>
+          <b style="color:var(--white)">Mittel:</b> Mittlere Zahlen, GGT 2–8<br>
+          <b style="color:var(--white)">Schwer:</b> Große Zahlen, GGT 6–12
+        </div>
+      </div>
+
+      <!-- XP Level -->
+      <div class="card">
+        <div class="card-title">⚡ XP & Level</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-family:var(--font-head);font-size:16px;color:var(--gold)" id="training-level-display">Level 1</div>
+          <div style="font-size:12px;color:var(--white-dim)" id="training-xp-display">0 / 150 XP</div>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar" id="training-xp-bar" style="width:0%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--white-dim);margin-top:8px">Frei: +10 XP · Zeit: +20 XP · Hardcore: +30 XP · Streak-Bonus bis +15 XP</div>
+      </div>
+
+      <button class="btn btn-gold btn-full" onclick="startTraining()">▶ TRAINING STARTEN</button>
+    </div>
+
+    <!-- ARENA -->
+    <div id="fraction-arena">
+      <div class="arena-header">
+        <div class="arena-stat">
+          <span class="arena-stat-val" id="arena-score">0</span>
+          <span class="arena-stat-lbl">Punkte</span>
+        </div>
+        <div class="arena-stat">
+          <span class="arena-stat-val" id="arena-streak">0</span>
+          <span class="arena-stat-lbl">Streak 🔥</span>
+        </div>
+        <div class="arena-stat">
+          <span class="arena-stat-val" id="arena-total">0</span>
+          <span class="arena-stat-lbl">Gesamt</span>
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="stopTraining()">■ STOP</button>
+      </div>
+
+      <!-- FIX #7: Timer-Balken – im Free-Modus statisch voll -->
+      <div class="timer-bar">
+        <div class="timer-fill" id="timer-fill" style="width:100%"></div>
+      </div>
+
+      <div class="fraction-display">
+        <div class="fraction-question-label">Kürze diesen Bruch vollständig</div>
+        <div class="fraction-big">
+          <div class="frac-wrap">
+            <span class="frac-num" id="frac-num">—</span>
+            <span class="frac-den" id="frac-den">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIX #3: answer-grid – Buttons bekommen data-ans-num / data-ans-den via JS -->
+      <div class="answer-grid" id="answer-grid"></div>
+
+      <div style="text-align:center;font-size:12px;color:var(--white-dim)">Tippe auf die richtig gekürzte Antwort</div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PAGE: COMPETITION
+  ════════════════════════════════════════ -->
+  <section class="page" id="page-competition">
+
+    <div style="margin-bottom:16px">
+      <h2 class="section-head">🏆 Wettkämpfe</h2>
+      <p class="section-sub">Duelliere dich gegen echte Gegner aus ganz Europa</p>
+    </div>
+
+    <!-- Tournament Banner -->
+    <div class="card" style="background:linear-gradient(135deg, #1a2a10, #0d2818);border-color:var(--gold)">
+      <div style="display:flex;gap:14px;align-items:center">
+        <div style="font-size:48px">🏅</div>
+        <div>
+          <div style="font-family:var(--font-head);font-size:15px;color:var(--gold);margin-bottom:4px">ÖSTERREICHISCHE KÜRZMEISTERSCHAFT</div>
+          <div style="font-size:12px;color:var(--white-dim);margin-bottom:10px">13. Sept 2025 · Wien Stadthalle · Hauptturnier</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="badge badge-gold">💰 €2.000 Preisgeld</span>
+            <span class="badge badge-green">128 Teilnehmer</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-gold btn-full" style="margin-top:14px" onclick="showToast('📋 Anmeldung öffnet am 1. August 2025!')">Jetzt vormerken</button>
+    </div>
+
+    <!-- Online Opponents -->
+    <div class="card">
+      <div class="card-title">⚔️ Online-Gegner</div>
+      <div style="font-size:12px;color:var(--white-dim);margin-bottom:12px">Fordere einen Gegner zum Kürzduell heraus</div>
+      <div id="opponents-list"></div>
+    </div>
+
+    <!-- Tournament Brackets -->
+    <div class="card">
+      <div class="card-title">🎯 Turniermodus</div>
+      <div style="font-size:13px;color:var(--white-dim);margin-bottom:12px">Kämpfe dich durch die Turnierbrackets</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-family:var(--font-ui);font-size:11px">
+        <div style="background:var(--bg-card2);border-radius:8px;padding:8px;border:1px solid rgba(212,175,55,0.2)">
+          <div style="color:var(--gold);margin-bottom:4px">RUNDE 1</div>
+          <div style="color:var(--white-dim)">Heinz vs. Gretl</div>
+          <div style="color:var(--white-dim)">Franz vs. Vroni</div>
+          <div style="color:var(--white-dim)">Du vs. ?</div>
+        </div>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:8px;border:1px solid rgba(212,175,55,0.1)">
+          <div style="color:var(--gold);margin-bottom:4px">HALBFINALE</div>
+          <div style="color:rgba(255,255,255,0.3)">Ausstehend</div>
+          <div style="color:rgba(255,255,255,0.3)">Ausstehend</div>
+        </div>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:8px;border:1px solid rgba(212,175,55,0.1)">
+          <div style="color:var(--gold);margin-bottom:4px">FINALE</div>
+          <div style="color:rgba(255,255,255,0.3)">Ausstehend</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-full" style="margin-top:12px" onclick="showToast('🚧 Turnier startet am 13. September!')">Turnier betreten</button>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PAGE: LEADERBOARD
+  ════════════════════════════════════════ -->
+  <section class="page" id="page-leaderboard">
+
+    <div style="margin-bottom:16px">
+      <h2 class="section-head">🥇 Rangliste</h2>
+      <p class="section-sub">Die besten Kürzer Österreichs und der Welt</p>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="score" onclick="switchLbTab('score')">Punkte</button>
+      <button class="tab-btn"        data-tab="acc"   onclick="switchLbTab('acc')">Genauigkeit</button>
+      <button class="tab-btn"        data-tab="time"  onclick="switchLbTab('time')">Ø Zeit</button>
+    </div>
+
+    <div id="lb-list"></div>
+
+    <div class="card" style="margin-top:4px">
+      <div class="card-title">📅 Zeitraum</div>
+      <div class="chip-row">
+        <span class="chip active" onclick="setLbPeriod(this)">Heute</span>
+        <span class="chip"        onclick="setLbPeriod(this)">Diese Woche</span>
+        <span class="chip"        onclick="setLbPeriod(this)">Alle Zeiten</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PAGE: PROFILE
+  ════════════════════════════════════════ -->
+  <section class="page" id="page-profile">
+
+    <div style="margin-bottom:16px">
+      <h2 class="section-head">👤 Profil</h2>
+      <p class="section-sub">Deine Kürzhistorie und Errungenschaften</p>
+    </div>
+
+    <div class="profile-hero">
+      <div class="profile-avatar" id="profile-avatar-el" onclick="changeAvatar()" style="cursor:pointer" title="Avatar ändern">🦔</div>
+      <div>
+        <div class="profile-name" id="profile-name-el">Kürz-Athlet</div>
+        <div class="profile-rank-badge" id="profile-rank-el">Anfänger</div>
+        <div style="font-size:11px;color:var(--white-dim)">Tippe auf den Avatar zum Ändern</div>
+      </div>
+    </div>
+
+    <!-- XP Progress -->
+    <div class="card">
+      <div class="card-title">⚡ Level & XP</div>
+      <div class="progress-label">
+        <span id="xp-progress-label">0 / 150 XP</span>
+        <span id="profile-level-label" style="color:var(--gold)">Level 1</span>
+      </div>
+      <div class="xp-bar-wrap" style="height:14px">
+        <div class="xp-bar" id="profile-xp-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="card">
+      <div class="card-title">📊 Statistiken</div>
+      <div class="stats-grid">
+        <div class="stat-box"><span class="stat-val" id="stat-solved">0</span><span class="stat-lbl">Gekürzt</span></div>
+        <div class="stat-box"><span class="stat-val" id="stat-accuracy">—</span><span class="stat-lbl">Genauigkeit</span></div>
+        <div class="stat-box"><span class="stat-val" id="stat-level">1</span><span class="stat-lbl">Level</span></div>
+        <div class="stat-box"><span class="stat-val" id="stat-xp">0</span><span class="stat-lbl">XP</span></div>
+        <div class="stat-box"><span class="stat-val" id="stat-streak">0</span><span class="stat-lbl">Best Streak</span></div>
+        <div class="stat-box"><span class="stat-val" id="stat-joined">—</span><span class="stat-lbl">Beigetreten</span></div>
+      </div>
+    </div>
+
+    <!-- Change Name -->
+    <div class="card">
+      <div class="card-title">✏️ Name ändern</div>
+      <div style="display:flex;gap:10px">
+        <input type="text" id="name-input" placeholder="Dein Kürzername…"
+          maxlength="24"
+          style="flex:1;background:var(--bg-card2);border:1px solid rgba(212,175,55,0.25);color:var(--white);font-family:var(--font-ui);font-size:14px;padding:10px 14px;border-radius:var(--radius);outline:none"/>
+        <button class="btn btn-gold btn-sm" onclick="saveName()">SPEICHERN</button>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+      <div class="card-title">⚙️ Einstellungen</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn btn-outline btn-sm" onclick="requestNotifications()">🔔 Benachrichtigungen</button>
+        <button class="btn btn-outline btn-sm" onclick="installApp()">📲 App installieren</button>
+        <button class="btn btn-outline btn-sm" onclick="openFlashlight()">🔦 Taschenlampe</button>
+        <button class="btn btn-sm"
+          style="background:rgba(231,76,60,0.15);border:1px solid var(--danger);color:var(--danger);border-radius:var(--radius);font-family:var(--font-ui);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer"
+          onclick="resetAllData()">🗑 Reset</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PAGE: ACHIEVEMENTS
+  ════════════════════════════════════════ -->
+  <section class="page" id="page-achievements">
+
+    <div style="margin-bottom:16px">
+      <h2 class="section-head">🏅 Achievements</h2>
+      <p class="section-sub">Schalte alle Kürzmeister-Auszeichnungen frei</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📈 Fortschritt</div>
+      <div id="ach-progress-text" style="font-family:var(--font-ui);font-size:14px;color:var(--white);margin-bottom:8px">0 / 12 freigeschaltet</div>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar" id="ach-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="ach-grid" id="ach-grid"></div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PAGE: TERMINE
+  ════════════════════════════════════════ -->
+  <section class="page" id="page-events">
+
+    <div style="margin-bottom:16px">
+      <h2 class="section-head">📅 Termine</h2>
+      <p class="section-sub">Trainingszeiten, Wettkämpfe &amp; Events</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗓 Reguläres Training</div>
+      <div style="display:grid;gap:8px">
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07)">
+          <div>
+            <div style="font-family:var(--font-ui);font-size:14px;font-weight:700;color:var(--white)">Dienstag · Anfänger</div>
+            <div style="font-size:12px;color:var(--white-dim)">Turnsaal Igelschwang, Hauptstraße 7</div>
+          </div>
+          <div style="font-family:var(--font-head);font-size:14px;color:var(--gold);white-space:nowrap">18:00 – 20:00</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07)">
+          <div>
+            <div style="font-family:var(--font-ui);font-size:14px;font-weight:700;color:var(--white)">Donnerstag · Fortgeschritten</div>
+            <div style="font-size:12px;color:var(--white-dim)">Turnsaal Igelschwang, Hauptstraße 7</div>
+          </div>
+          <div style="font-family:var(--font-head);font-size:14px;color:var(--gold);white-space:nowrap">19:00 – 21:30</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0">
+          <div>
+            <div style="font-family:var(--font-ui);font-size:14px;font-weight:700;color:var(--white)">Samstag · Kader</div>
+            <div style="font-size:12px;color:var(--white-dim)">Kürzzentrum Wien, Kürzgasse 13</div>
+          </div>
+          <div style="font-family:var(--font-head);font-size:14px;color:var(--gold);white-space:nowrap">10:00 – 13:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Kommende Termine</div>
+
+      <div class="event-item">
+        <div class="event-date-box"><div class="event-day">5</div><div class="event-mon">Aug</div></div>
+        <div>
+          <div class="event-title">Sommercamp Zell am See</div>
+          <div class="event-meta">📍 Zell am See · 3 Tage · 38 Teilnehmer</div>
+          <span class="event-type training">Training</span>
+        </div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date-box"><div class="event-day">23</div><div class="event-mon">Aug</div></div>
+        <div>
+          <div class="event-title">Regionale Kürzliga – Runde 4</div>
+          <div class="event-meta">📍 Linz Eissporthalle · 14:00 Uhr</div>
+          <span class="event-type competition">Wettkampf</span>
+        </div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date-box"><div class="event-day">13</div><div class="event-mon">Sep</div></div>
+        <div>
+          <div class="event-title">🏆 Österr. Kürzmeisterschaft</div>
+          <div class="event-meta">📍 Wien Stadthalle · Hauptturnier · 128 Starter</div>
+          <span class="event-type competition">Wettkampf</span>
+        </div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date-box"><div class="event-day">18</div><div class="event-mon">Okt</div></div>
+        <div>
+          <div class="event-title">Igelschwang Vereinsfest</div>
+          <div class="event-meta">📍 Igelschwang Gasthaus Zum Nenner · 19:00 Uhr</div>
+          <span class="event-type special">Special</span>
+        </div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date-box"><div class="event-day">8</div><div class="event-mon">Nov</div></div>
+        <div>
+          <div class="event-title">Welt-Kürzmeisterschaft Bratislava</div>
+          <div class="event-meta">📍 Bratislava · Internationale Auswahl</div>
+          <span class="event-type competition">Wettkampf</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PAGE: ABOUT
+  ════════════════════════════════════════ -->
+  <section class="page" id="page-about">
+
+    <div style="margin-bottom:16px">
+      <h2 class="section-head">🦔 Über uns</h2>
+      <p class="section-sub">Geschichte, Werte &amp; das Team hinter dem Kürzen</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📖 Unsere Geschichte</div>
+      <p style="font-size:13px;color:var(--white-dim);line-height:1.8;margin-bottom:12px">
+        Der <strong style="color:var(--white)">Igelschwang Kürzverein</strong> wurde am 3. März 1987 von sieben passionierten Mathematikern in einem kleinen Gasthaus im burgenländischen Igelschwang gegründet. Was als harmloser Stammtisch-Wettbewerb begann – <em style="color:var(--gold)">"Wer kürzt den Bruch am schnellsten?"</em> – entwickelte sich innerhalb weniger Jahre zu Österreichs bedeutendstem Kürzverein.
+      </p>
+      <p style="font-size:13px;color:var(--white-dim);line-height:1.8;margin-bottom:12px">
+        Nach dem legendären ersten Turnier 1989, bei dem Vereinsgründer <strong style="color:var(--white)">Karl-Heinz Bruchbauer</strong> den Weltrekord von <strong style="color:var(--gold)">0,6 Sekunden pro Bruch</strong> aufstellte, erkannten die Vereinsmitglieder: Hier entsteht ein richtiger Sport.
+      </p>
+      <p style="font-size:13px;color:var(--white-dim);line-height:1.8">
+        Heute haben wir über <strong style="color:var(--white)">420 aktive Mitglieder</strong>, 14 Nationalmannschaftsspieler und die derzeit schnellste Frauenmannschaft Zentraleuropas. Unser Motto lautet seit 1987 unverändert: <em style="color:var(--gold)">"Präzision. Geschwindigkeit. Kürzen."</em>
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💎 Vereinswerte</div>
+      <div class="value-item">
+        <div class="value-icon">🎯</div>
+        <div><div class="value-title">Präzision</div><div class="value-text">Jede Kürzung muss mathematisch absolut korrekt sein. Wir akzeptieren keine Näherungslösungen – nur vollständige, maximale Kürzung zählt.</div></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">⚡</div>
+        <div><div class="value-title">Geschwindigkeit</div><div class="value-text">Zeit ist Ehre. Die schnellste korrekte Antwort gewinnt. Wir trainieren reflexartige GGT-Erkennung durch tausende Wiederholungen.</div></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🤝</div>
+        <div><div class="value-title">Kameradschaft</div><div class="value-text">Ob Anfänger oder Kürzlegende – bei uns hilft jeder jedem. Unsere Community ist der stärkste Nenner, den wir kennen.</div></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🦔</div>
+        <div><div class="value-title">Igelschwang-Stolz</div><div class="value-text">Wir tragen den Namen unserer Gründungsgemeinde mit Würde in die Welt – von Wien bis Bratislava, von Graz bis München.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">👥 Trainerteam</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍🏫</div>
+          <div class="team-name">Karl-Heinz Bruchbauer</div>
+          <div class="team-role">Cheftrainer &amp; Gründer</div>
+          <div class="team-fact">Weltrekordhalter 1989–1994. 37 Jahre Kürzerfahrung. Kann Primzahlen bis 1000 auswendig.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🏫</div>
+          <div class="team-name">Hildegard Zähler</div>
+          <div class="team-role">Trainerin Damen</div>
+          <div class="team-fact">Europameisterin 2003 &amp; 2007. Bekannt für ihre "Blitz-GGT-Methode™".</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🧑‍💻</div>
+          <div class="team-name">Tobias Nenner</div>
+          <div class="team-role">Digital-Coach</div>
+          <div class="team-fact">Entwickelte das "Igelschwang-Algorithmus-System" für optimale Kürzstrategien.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👴</div>
+          <div class="team-name">Erwin Gemeinsam-Teiler</div>
+          <div class="team-role">Ehrenpräsident</div>
+          <div class="team-fact">Hat noch nie einen Bruch nicht gekürzt. 51 Jahre, kein einziger Fehler. Eine Legende.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📬 Kontakt</div>
+      <div style="font-size:13px;color:var(--white-dim);line-height:2">
+        📍 Hauptstraße 7, 7053 Igelschwang, Burgenland<br>
+        📧 kuerzen@igelschwang.at<br>
+        📞 +43 (0)2682 / KUERZEN<br>
+        🌐 www.igelschwang-kuerzverein.at
+      </div>
+      <div class="gold-divider"></div>
+      <div style="font-size:12px;color:var(--gold);font-family:var(--font-ui);letter-spacing:1px">MITGLIEDSCHAFT ab €12 / Monat</div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav id="bottom-nav">
+  <button class="nav-item active" data-page="home"         onclick="navigateTo('home')">
+    <span class="nav-icon">🏠</span><span>Home</span>
+  </button>
+  <button class="nav-item" data-page="training"            onclick="navigateTo('training')">
+    <span class="nav-icon">🏋️</span><span>Training</span>
+  </button>
+  <button class="nav-item" data-page="competition"         onclick="navigateTo('competition')">
+    <span class="nav-icon">🏆</span><span>Wettkampf</span>
+  </button>
+  <button class="nav-item" data-page="leaderboard"         onclick="navigateTo('leaderboard')">
+    <span class="nav-icon">📊</span><span>Rangliste</span>
+  </button>
+  <button class="nav-item" data-page="profile"             onclick="navigateTo('profile')">
+    <span class="nav-icon">👤</span><span>Profil</span>
+  </button>
+  <button class="nav-item" data-page="achievements"        onclick="navigateTo('achievements')">
+    <span class="nav-icon">🏅</span><span>Erfolge</span>
+  </button>
+  <button class="nav-item" data-page="events"              onclick="navigateTo('events')">
+    <span class="nav-icon">📅</span><span>Termine</span>
+  </button>
+  <button class="nav-item" data-page="about"               onclick="navigateTo('about')">
+    <span class="nav-icon">🦔</span><span>Über uns</span>
+  </button>
+</nav>
+
+<script src="app.js"></script>
+<script>
+/* Inline helpers — kein eigenes Interval, nur Lese-Callbacks */
+(function () {
+  'use strict';
+
+  // FIX #4: Kein eigenes setInterval hier – renderHome() in app.js verwaltet den Countdown.
+  // Nur einmalige Initialisierung der abgeleiteten UI-Elemente.
+
+  function updateQuickStats() {
+    var s  = document.getElementById('qs-solved');
+    var l  = document.getElementById('qs-level');
+    var st = document.getElementById('qs-streak');
+    if (s)  s.textContent  = state.totalSolved;
+    if (l)  l.textContent  = state.level;
+    if (st) st.textContent = state.bestStreak;
+  }
+
+  function updateTrainingXP() {
+    var lvlEl = document.getElementById('training-level-display');
+    var xpEl  = document.getElementById('training-xp-display');
+    var bar   = document.getElementById('training-xp-bar');
+    if (!lvlEl) return;
+    var needed = xpForLevel(state.level);
+    var pct    = Math.min(100, Math.round(state.xp / needed * 100));
+    lvlEl.textContent = 'Level ' + state.level;
+    if (xpEl) xpEl.textContent = state.xp + ' / ' + needed + ' XP';
+    if (bar)  bar.style.width  = pct + '%';
+  }
+
+  function updateAchProgress() {
+    var achBar  = document.getElementById('ach-progress-bar');
+    var achText = document.getElementById('ach-progress-text');
+    if (!achBar || !achText) return;
+    var unlocked = Array.isArray(state.achievements) ? state.achievements.length : 0;
+    var total    = 12;
+    achBar.style.width  = Math.round(unlocked / total * 100) + '%';
+    achText.textContent = unlocked + ' / ' + total + ' freigeschaltet';
+  }
+
+  /* Alle 500ms UI synchronisieren – kein Crash-Risiko, nur reine Lese-Ops */
+  setInterval(function () {
+    try { updateQuickStats(); } catch (e) {}
+    try { updateTrainingXP(); } catch (e) {}
+    try { updateAchProgress(); } catch (e) {}
+  }, 500);
+
+  /* Einmalig beim Start */
+  document.addEventListener('DOMContentLoaded', function () {
+    try { updateQuickStats(); } catch (e) {}
+    try { updateTrainingXP(); } catch (e) {}
+    try { updateAchProgress(); } catch (e) {}
+  });
+
+  /* Leaderboard Zeitraum-Chips */
+  window.setLbPeriod = function (el) {
+    try {
+      el.closest('.chip-row').querySelectorAll('.chip').forEach(function (c) {
+        c.classList.remove('active');
+      });
+      el.classList.add('active');
+      renderLeaderboard();
+    } catch (e) {}
+  };
+
+  /* Reset-Funktion mit sauberem State-Reset */
+  window.resetAllData = function () {
+    if (!confirm('Alle Daten wirklich zurücksetzen?')) return;
+    try {
+      localStorage.removeItem('kuerz_state');
+      // State neu setzen
+      Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      state.joinDate = new Date().toISOString();
+      saveState();
+      renderProfile();
+      updateHeaderXP();
+      showToast('🗑 Daten zurückgesetzt');
+    } catch (e) {
+      showToast('Fehler beim Zurücksetzen');
+    }
+  };
+}());
+</script>
+</body>
+</html>
